@@ -88,6 +88,7 @@ const createStorageOperation = async ({ goodId, storageId, amount, codes }) => {
     create_date: Math.floor(Date.now() / 1000),
     storage_id: storageId,
     master_id: process.env.YCLIENTS_MASTER_ID,
+    comment: `Email покупателя: ${recipientEmail}`,
     goods_transactions: codes.map(code => {
       return {
         good_id: goodId,
@@ -96,7 +97,7 @@ const createStorageOperation = async ({ goodId, storageId, amount, codes }) => {
         cost_per_unit: amount,
         cost: amount,
         operation_unit_type: 1,
-        good_special_number: code,
+        good_special_number: code
       }
     })
   };
@@ -134,7 +135,7 @@ const createCertificate = async ({ amount, recipientEmail, quantity }) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
   }
 
-  await createStorageOperation({ goodId, storageId, amount, codes });
+  await createStorageOperation({ goodId, storageId, amount, codes, recipientEmail });
 
   return {
     codes,
