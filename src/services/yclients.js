@@ -80,7 +80,7 @@ const generateCode = async (goodId) => {
 };
 
 
-const createStorageOperation = async ({ goodId, storageId, amount, codes }) => {
+const createStorageOperation = async ({ goodId, storageId, amount, codes, recipientEmail }) => {
   const url = `https://api.yclients.com/api/v1/storage_operations/operation/${process.env.YCLIENTS_COMPANY_ID}`;
 
   const body = {
